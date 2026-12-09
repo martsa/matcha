@@ -235,29 +235,60 @@
 .tea-card,.tea-card.premium{grid-template-columns:48% 52%;}
 @media(max-width:540px){.tea-card,.tea-card.premium{grid-template-columns:1fr;}}
 </style>
-</head>
+<style>
+body{background:#fff}
+.selection-head{padding:clamp(30px,5vw,65px) 0 28px;border-bottom:1px solid #dce5db;display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+.selection-head h1{font:700 clamp(2.4rem,5.2vw,4.3rem)/1.1 Poppins,sans-serif;letter-spacing:-.06em;color:var(--dark)}
+.selection-head h1 em{font:italic 500 1.06em/1 Georgia,serif;color:var(--green)}
+.selection-head p{margin:12px 0 0;color:#506456;line-height:1.55}
+.selection-head a,.pouch{font-weight:700;color:var(--dark);text-decoration:underline;text-underline-offset:4px}
+.selection-head a{display:inline-block;padding:12px 0}
+.varieties{margin:24px 0 48px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.variety{display:flex;flex-direction:column;border:1px solid #dce6db;border-radius:20px;overflow:hidden;background:#fff}
+.variety-photo{display:block;width:100%;height:clamp(195px,20vw,240px);object-fit:cover;object-position:center}
+.variety-copy{padding:clamp(19px,2.4vw,31px);color:#455349;line-height:1.65;flex:1}
+.variety-copy h2{font:600 clamp(1.35rem,2.2vw,1.85rem)/1.2 Georgia,serif;letter-spacing:-.025em;margin:5px 0;color:var(--dark)}
+.origin{font-weight:750;color:#385e42;font-size:.76rem;letter-spacing:.075em;text-transform:uppercase}
+.harvest{font-size:.9rem;margin:4px 0 15px}
+.serving{margin:18px 0 0;padding-top:13px;border-top:1px solid #e5ece4;color:var(--dark);font-weight:650}
+.pouch{display:inline-block;background:var(--dark);color:white;padding:10px 16px;border-radius:10px;text-decoration:none;margin-top:14px}
+@media(max-width:700px){.varieties{grid-template-columns:1fr;gap:18px}.selection-head{display:block;padding-bottom:12px}.selection-head a{margin-top:5px}.variety-photo{height:clamp(165px,54vw,260px)}}
+</style><style>
+.tea-grid .tea-card {background:#f4f8f1}
+.tea-grid .tea-card.premium {background:#e9f3e8;border-color:#648669}
+.tea-grid .tea-card.premium:nth-child(2) {background:#eff4e4;border-color:#73895b}
+.tea-grid .tea-card.hojicha {background:#f8f2eb;border-color:#c9b49c}
+.tea-grid .premium::before {background:#1e3d2b;color:white}
+.tea-info h2 {font-size:1.15rem;line-height:1.28;color:#1e3d2b;margin:0 0 12px}
+.tea-info p {color:#344638}
+.tea-grid .meta span {background:rgba(255,255,255,.66)}
+</style><style>
+.selection-head .prep-guide {display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:8px 17px 8px 13px;border:1px solid #cbdcc7;border-radius:99px;background:#f2f7ef;color:#1e3d2b;text-decoration:none;font-size:.92rem;line-height:1.3;}
+.prep-guide svg {flex:none;color:#376d40}
+.selection-head .prep-guide:hover {background:#e6f0e2;border-color:#8eae86}
+.selection-head .prep-guide:focus-visible {outline:3px solid #376d40;outline-offset:3px}
+@media(max-width:700px){.selection-head .prep-guide{margin:15px 0 4px}}
+</style></head>
 <body>
 <div class="container">
 <header class="site-header">
 <div class="site-brand-row"><a aria-label="Matcha Energy Startseite" class="site-wordmark" href="index.html"><span>MATCHA <strong>ENERGY</strong><span class="site-tagline">TAKE-AWAY CAFÉ</span></span></a></div>
 <nav aria-label="Hauptnavigation"><a href="index.html"><span aria-hidden="true" class="nav-icon"><svg viewbox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21H3V10.5Z"></path><path d="M9 21v-7h6v7"></path></svg></span><span>Home</span></a><a href="menu.html"><span aria-hidden="true" class="nav-icon"><svg viewbox="0 0 24 24"><path d="M4 9h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6V9Z"></path><path d="M17 10h2a3 3 0 0 1 0 6h-2M3 22h16"></path></svg></span><span>Menu</span></a><a class="nav-shop" href="https://shop.matchaenergy.ch"><span aria-hidden="true" class="nav-icon"><svg viewbox="0 0 24 24"><path d="M5 9h14l1 12H4L5 9Z"></path><path d="M9 10V7a3 3 0 0 1 6 0v3"></path></svg></span><span>Shop</span></a><a href="ingredients.html"><span aria-hidden="true" class="nav-icon"><svg viewbox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></svg></span><span>Standort</span></a></nav>
 </header>
-<section aria-label="Matcha Auswahl Banner" class="hero-detail"><a class="prep-link" href="zuberitung.html"><span class="prep-tip-label">TIPP</span><span>Matcha richtig zubereiten</span><span aria-hidden="true">↗</span></a></section>
-<p class="powder-intro">Unsere vier Matcha- und Teepulver – direkt aus unserem Café.</p>
-<section class="tea-grid">
+<main><div class="selection-head"><div><h1>Unsere <em>Teepulver.</em></h1><p>Vier Sorten aus Japan, die wir in unserem Café verwenden.</p></div><a class="prep-guide" href="zuberitung.html"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(22 14 14)"><path d="M8 3c-1 6 0 12 4 15h4c4-3 5-9 4-15M11 3c-1 6 0 11 2 15m1-15v15m3-15c1 6 0 11-2 15M12 18h4v7h-4zM12 20h4"/></g></svg><span>Matcha richtig zubereiten</span></a></div><section class="tea-grid">
 <article class="tea-card premium">
 <div class="tea-visual">
 <img alt="Ceremonial Matcha Pure" src="matcha-cere.png" style="width:100%;height:100%;object-fit:cover;"/>
 </div>
 <div class="tea-info">
-<h3>🌿 Ceremonial Matcha – Pure</h3>
+<h2>🌿 Ceremonial Matcha – Pure</h2>
 <div class="meta">
 <span>Erste Frühlingsernte</span>
 <span>Herkunft: Kagoshima, Japan</span>
 </div>
 <p>
             Unser hochwertigster Matcha, hergestellt aus den jüngsten Blättern der ersten Ernte.
-            Natürlich süß, samtig weich und reich an Umami, mit einem klaren, nicht bitteren Abgang.
+            Natürlich süss, samtig weich und reich an Umami, mit einem klaren, nicht bitteren Abgang.
           </p>
 <div class="best-for">Für Matcha Espresso und Matcha Americano.</div>
 </div>
@@ -267,14 +298,14 @@
 <img alt="Matcha Image" src="latte.png" style="width:100%;height:100%;object-fit:cover;"/>
 </div>
 <div class="tea-info">
-<h3>🌱 Ceremonial Matcha – Refined Daily</h3>
+<h2>🌱 Ceremonial Matcha – Refined Daily</h2>
 <div class="meta">
 <span>Erste Frühlingsernte</span>
 <span>Herkunft: Aichi, Japan</span>
 </div>
 <p>
             Ein verfeinerter Ceremonial Matcha für den täglichen Genuss.
-            Ausgewogen, weich und leicht süß – perfekt mit Milch und Früchten.
+            Ausgewogen, weich und leicht süss – perfekt mit Milch und Früchten.
           </p>
 <div class="best-for">Für Matcha Latte und fruchtige Matcha-Kreationen.</div>
 <a class="shop-pouch-link" href="https://shop.matchaenergy.ch">30 g Matcha für Zuhause kaufen ↗</a></div>
@@ -284,7 +315,7 @@
 <img alt="Matcha Image" src="matcha-cook.png" style="width:100%;height:100%;object-fit:cover;"/>
 </div>
 <div class="tea-info">
-<h3>🍵 Matcha – Vielseitig</h3>
+<h2>🍵 Matcha – Vielseitig</h2>
 <div class="meta">
 <span>Erste &amp; Zweite Ernte</span>
 <span>Herkunft: Aichi &amp; Shizuoka, Japan</span>
@@ -301,7 +332,7 @@
 <img alt="Matcha Image" src="hojichas.png" style="width:100%;height:100%;object-fit:cover;"/>
 </div>
 <div class="tea-info">
-<h3>🍂 Hojicha – Geröstet</h3>
+<h2>🍂 Hojicha – Geröstet</h2>
 <div class="meta">
 <span>Koffeinarm</span>
 <span>Herkunft: Aichi, Japan</span>
@@ -313,7 +344,7 @@
 <div class="best-for">Für Hojicha Latte.</div>
 </div>
 </article>
-</section>
+</section></main>
 </div>
 <footer>
     © 2026 Matcha Energy   hello@matchaenergy.ch
