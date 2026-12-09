@@ -159,6 +159,30 @@ footer{border-top:1px solid #e3eae0;margin-top:12px}
 .menu-switch a:hover:not(.active){background:#e5f2e5}
 @media(max-width:600px){.menu-switch a{gap:6px;padding:11px 10px}.menu-switch a .tab-symbol{font-size:.95rem;width:17px}}
 .menu-switch .tab-symbol svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}.menu-switch a .tab-symbol{width:20px;flex:0 0 20px}
+
+body { background:#fff; }
+.menu-intro { padding:clamp(22px,3.2vw,40px) 0 16px; }
+.menu-intro h1 { color:var(--dark); margin:0; font-size:clamp(2.05rem,5vw,4rem); letter-spacing:-.055em; line-height:1.12; }
+.menu-intro h1 em { font:italic 500 1.07em/1.05 Georgia,serif; color:var(--green); }
+.menu-panel { border:0; padding:0; box-shadow:none; }
+.menu-panel .menu-section { padding:12px 0 30px; }
+.menu-title { white-space:normal; margin:0 0 16px; font-size:clamp(1.16rem,2vw,1.55rem); }
+.menu-card { background:white; border:1px solid #dfe8dd; border-radius:16px; overflow:hidden; }
+.menu-img { width:100%; aspect-ratio:1; border-radius:0; background:#f6f8f3; }
+.menu-img img { object-fit:contain; object-position:center bottom; }
+.menu-card:hover,.menu-card:hover .menu-img img { transform:none; }
+.menu-info { padding:12px clamp(9px,1.2vw,17px) 14px; }
+.menu-info h3 { font-size:clamp(.92rem,1.5vw,1.08rem); color:var(--dark); overflow-wrap:anywhere; }
+.coming-soon { color:#304832; background:#eef5eb; font-size:.72rem; }
+@media(max-width:600px) { .menu-grid { gap:14px 10px; } }
+.menu-img img[src$="espresso.png"] { object-fit:cover; object-position:center 69%; }
+.menu-img { background:#fff; }
+.menu-img img { object-fit:cover; object-position:center; }
+.menu-info { text-align:center; }
+#gebaeck .menu-grid { display:flex; flex-wrap:wrap; justify-content:center; }
+#gebaeck .menu-card { flex:0 0 calc((100% - 60px) / 4); }
+@media(max-width:850px) { #gebaeck .menu-card { flex-basis:calc((100% - 32px) / 3); } }
+@media(max-width:600px) { #gebaeck .menu-card { flex-basis:calc((100% - 10px) / 2); } }
 </style>
 </head>
 <body>
@@ -167,44 +191,44 @@ footer{border-top:1px solid #e3eae0;margin-top:12px}
  <div class="site-brand-row"><a class="site-wordmark" href="index.html" aria-label="Matcha Energy Startseite"><span>MATCHA <strong>ENERGY</strong><span class="site-tagline">TAKE-AWAY CAFÉ</span></span></a></div>
  <nav aria-label="Hauptnavigation"><a href="powder.html"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 4C11 4 5 9 5 16c0 2 2 4 4 4 7 0 12-7 11-16Z"/><path d="M4 21c3-6 7-9 12-12"/></svg></span><span>Matcha</span></a><a href="menu.html"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6V9Z"/><path d="M17 10h2a3 3 0 0 1 0 6h-2M3 22h16"/></svg></span><span>Menu</span></a><a class="nav-shop" href="https://shop.matchaenergy.ch"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 9h14l1 12H4L5 9Z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg></span><span>Shop</span></a><a href="ingredients.html"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span>Standort</span></a></nav>
 </header>
-<div class="menu-intro"><h1>Unsere Kreationen<span class="intro-period">.</span></h1><div class="menu-switch" aria-label="Menü-Kategorien"><a href="#warm" class="active" aria-current="true"><span class="tab-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h14v3a7 7 0 0 1-14 0v-3Z"/><path d="M4 20h16M9 3c-2 2 2 3 0 5M15 3c-2 2 2 3 0 5"/></svg></span> Warm</a><a href="#kalt"><span class="tab-symbol" aria-hidden="true">❄</span> Kalt</a><a href="#gebaeck"><span class="tab-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a4 4 0 0 0 4.6 4.6 4 4 0 0 0 5.1 5.1Z"/><circle cx="8" cy="12" r=".8"/><circle cx="12" cy="17" r=".8"/><circle cx="15" cy="11" r=".8"/></svg></span> Gebäck</a></div></div>
+<div class="menu-intro"><h1>Unsere <em>Kreationen.</em></h1><div class="menu-switch" aria-label="Menü-Kategorien"><a href="#warm" class="active" aria-current="true"><span class="tab-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h14v3a7 7 0 0 1-14 0v-3Z"/><path d="M4 20h16M9 3c-2 2 2 3 0 5M15 3c-2 2 2 3 0 5"/></svg></span> Warm</a><a href="#kalt"><span class="tab-symbol" aria-hidden="true">❄</span> Kalt</a><a href="#gebaeck"><span class="tab-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a4 4 0 0 0 4.6 4.6 4 4 0 0 0 5.1 5.1Z"/><circle cx="8" cy="12" r=".8"/><circle cx="12" cy="17" r=".8"/><circle cx="15" cy="11" r=".8"/></svg></span> Gebäck</a></div></div>
 
 <main class="menu-panel" id="menu-panel">
 <!-- WARM: replace the image filenames with your photos when ready. -->
 <section class="menu-section" id="warm">
-<h2 class="menu-title">WARME MATCHA & TEE</h2>
-<p class="menu-note">Unsere warmen Kreationen</p>
+<h2 class="menu-title">Warme Matcha-Kreationen</h2>
 <div class="menu-grid">
-<div class="menu-card"><div class="menu-img"><img src="espresso.png" alt="Matcha Espresso"></div><div class="menu-info"><span class="tag">Matcha Pur</span><h3>Matcha Espresso</h3></div></div>
-<div class="menu-card"><div class="menu-img"><img src="americano-hot.png" alt="Matcha Americano Warm"></div><div class="menu-info"><span class="tag">Matcha Pur</span><h3>Matcha Americano</h3></div></div>
-<div class="menu-card"><div class="menu-img"><img src="lattehot.png" alt="Matcha Latte Warm"></div><div class="menu-info"><span class="tag">Matcha Getränk</span><h3>Matcha Latte</h3></div></div>
-<div class="menu-card"><div class="menu-img"><img src="hojicha-hot.png" alt="Hojicha Latte Warm"></div><div class="menu-info"><span class="tag">Hojicha</span><h3>Hojicha Latte</h3></div></div>
-<div class="menu-card"><div class="menu-img"><img src="strawberry-hot.png" alt="Erdbeer Matcha Warm"></div><div class="menu-info"><span class="tag">Frucht-Matcha</span><h3>Erdbeer-Matcha</h3></div></div>
-<div class="menu-card"><div class="menu-img"><img src="mango-hot.png" alt="Mango Matcha Warm"></div><div class="menu-info"><span class="tag">Frucht-Matcha</span><h3>Mango-Matcha</h3></div></div>
-<div class="menu-card"><div class="menu-img"><img src="ube-hot.png" alt="Ube Matcha Warm"></div><div class="menu-info"><span class="tag">Matcha Spezialität</span><h3>Ube-Matcha</h3></div></div>
-<div class="menu-card"><div class="menu-img"><img src="vanilla-hot.png" alt="Vanille-Matcha warm"></div><div class="menu-info"><span class="tag">Matcha Spezialität</span><h3>Vanille-Matcha</h3><span class="coming-soon">Coming Soon</span></div></div>
-<div class="menu-card"><div class="menu-img"><img src="cinnamon-maple-hot.png" alt="Zimt-Ahornsirup-Matcha warm"></div><div class="menu-info"><span class="tag">Matcha Spezialität</span><h3>Zimt-Ahornsirup-Matcha</h3><span class="coming-soon">Coming Soon</span></div></div>
+<div class="menu-card"><div class="menu-img"><img src="espresso.png" alt="Matcha Espresso"></div><div class="menu-info"><h3>Matcha Espresso</h3></div></div>
+<div class="menu-card"><div class="menu-img"><img src="americano-hot.png" alt="Matcha Americano Warm"></div><div class="menu-info"><h3>Matcha Americano</h3></div></div>
+<div class="menu-card"><div class="menu-img"><img src="lattehot.png" alt="Matcha Latte Warm"></div><div class="menu-info"><h3>Matcha Latte</h3></div></div>
+<div class="menu-card"><div class="menu-img"><img src="hojicha-hot.png" alt="Hojicha Latte Warm"></div><div class="menu-info"><h3>Hojicha Latte</h3></div></div>
+<div class="menu-card"><div class="menu-img"><img src="strawberry-hot.png" alt="Erdbeer Matcha Warm"></div><div class="menu-info"><h3>Erdbeer-Matcha</h3></div></div>
+<div class="menu-card"><div class="menu-img"><img src="mango-hot.png" alt="Mango Matcha Warm"></div><div class="menu-info"><h3>Mango-Matcha</h3></div></div>
+<div class="menu-card"><div class="menu-img"><img src="ube-hot.png" alt="Ube Matcha Warm"></div><div class="menu-info"><h3>Ube-Matcha</h3></div></div>
+<div class="menu-card"><div class="menu-img"><img src="vanilla-hot.png" alt="Vanille-Matcha warm"></div><div class="menu-info"><h3>Vanille-Matcha</h3><span class="coming-soon">Bald erhältlich</span></div></div>
+<div class="menu-card"><div class="menu-img"><img src="cinnamon-maple-hot.png" alt="Zimt-Ahornsirup-Matcha warm"></div><div class="menu-info"><h3>Zimt-Ahornsirup-Matcha</h3><span class="coming-soon">Bald erhältlich</span></div></div>
 </div></section>
 
 <!-- COLD: original image filenames retained. -->
 <section class="menu-section" id="kalt" hidden>
-<h2 class="menu-title">KALTE MATCHA & TEE</h2>
-<p class="menu-note">Unsere kalten Kreationen</p>
+<h2 class="menu-title">Kalte Matcha-Kreationen</h2>
 <div class="menu-grid">
-<div class="menu-card"><div class="menu-img"><img src="espresso.png" alt="Matcha Espresso"></div><div class="menu-info"><span class="tag">Matcha Pur</span><h3>Matcha Espresso</h3></div></div>
-<div class="menu-card"><div class="menu-img"><img src="hojicha.png" alt="Hojicha Latte"></div><div class="menu-info"><span class="tag">Hojicha</span><h3>Hojicha Latte</h3></div></div>
-<div class="menu-card"><div class="menu-img"><img src="americano.png" alt="Matcha Americano"></div><div class="menu-info"><span class="tag">Matcha Pur</span><h3>Matcha Americano</h3></div></div>
-<div class="menu-card"><div class="menu-img"><img src="lattec.png" alt="Matcha Latte kalt"></div><div class="menu-info"><span class="tag">Matcha Getränk</span><h3>Matcha Latte kalt</h3></div></div>
-<div class="menu-card"><div class="menu-img"><img src="strawberry.png" alt="Erdbeer-Matcha"></div><div class="menu-info"><span class="tag">Frucht-Matcha</span><h3>Erdbeer-Matcha</h3></div></div>
-<div class="menu-card"><div class="menu-img"><img src="mango.png" alt="Mango-Matcha"></div><div class="menu-info"><span class="tag">Frucht-Matcha</span><h3>Mango-Matcha</h3></div></div>
-<div class="menu-card"><div class="menu-img"><img src="ube.png" alt="Ube-Matcha"></div><div class="menu-info"><span class="tag">Matcha Spezialität</span><h3>Ube-Matcha</h3></div></div>
-<div class="menu-card"><div class="menu-img"><img src="cocnut.png" alt="Matcha Cloud"></div><div class="menu-info"><span class="tag">Matcha Spezialität</span><h3>Matcha Cloud</h3></div></div>
+<div class="menu-card"><div class="menu-img"><img src="espresso.png" alt="Matcha Espresso"></div><div class="menu-info"><h3>Matcha Espresso</h3></div></div>
+<div class="menu-card"><div class="menu-img"><img src="hojicha.png" alt="Hojicha Latte"></div><div class="menu-info"><h3>Hojicha Latte</h3></div></div>
+<div class="menu-card"><div class="menu-img"><img src="americano.png" alt="Matcha Americano"></div><div class="menu-info"><h3>Matcha Americano</h3></div></div>
+<div class="menu-card"><div class="menu-img"><img src="lattec.png" alt="Matcha Latte kalt"></div><div class="menu-info"><h3>Matcha Latte kalt</h3></div></div>
+<div class="menu-card"><div class="menu-img"><img src="strawberry.png" alt="Erdbeer-Matcha"></div><div class="menu-info"><h3>Erdbeer-Matcha</h3></div></div>
+<div class="menu-card"><div class="menu-img"><img src="mango.png" alt="Mango-Matcha"></div><div class="menu-info"><h3>Mango-Matcha</h3></div></div>
+<div class="menu-card"><div class="menu-img"><img src="ube.png" alt="Ube-Matcha"></div><div class="menu-info"><h3>Ube-Matcha</h3></div></div>
+<div class="menu-card"><div class="menu-img"><img src="cocnut.png" alt="Matcha Cloud"></div><div class="menu-info"><h3>Matcha Cloud</h3></div></div>
 </div></section>
 
 <section class="menu-section" id="gebaeck" hidden>
-<h2 class="menu-title">MATCHA GEBÄCK</h2>
+<h2 class="menu-title">Matcha-Gebäck</h2>
 <div class="menu-grid">
-<div class="menu-card"><div class="menu-img"><img src="cookies-2.png" alt="Matcha Cookies"></div><div class="menu-info"><span class="tag">Matcha Gebäck</span><h3>Matcha Cookies</h3></div></div>
+<div class="menu-card"><div class="menu-img"><img src="cookies-2.png" alt="Matcha Cookies"></div><div class="menu-info"><h3>Matcha Cookies</h3></div></div>
+<div class="menu-card"><div class="menu-img"><img src="cookies-2.png" alt=""></div><div class="menu-info"><h3>Ube Cookies</h3></div></div>
+<div class="menu-card"><div class="menu-img"><img src="cookies-2.png" alt=""></div><div class="menu-info"><h3>Hojicha Cookies</h3></div></div>
 </div></section>
 </main>
 </div>
