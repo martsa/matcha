@@ -923,16 +923,20 @@ body { background: #ffffff; }
 }
 </style>
 <style>
-.fruit-card .fruit-mobile,.cafe-details .fruit-card .visit-link {display:none}
+.fruit-card .fruit-label,.fruit-card .fruit-mobile,.cafe-details .fruit-card .visit-link {display:none}
 @media (max-width:600px) {
-  .cafe-details .info-card.fruit-card {background:var(--matcha-ink);border-color:var(--matcha-ink)}
-  .cafe-details .fruit-card h3 {color:white}
+  .cafe-details .info-card.fruit-card,.cafe-details .visit-banner {
+    display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;
+    background:var(--matcha-ink);border:0;border-radius:18px;padding:16px 10px;
+    gap:12px;text-align:center;box-shadow:none;
+  }
   .fruit-card .info-icon {display:none}
-  .cafe-details .info-card.fruit-card {display:flex;flex-direction:column;justify-content:center;gap:12px;border:0}
   .cafe-details .fruit-card .info-header {margin:0}
-  .cafe-details .fruit-card h3 {padding:0}
+  .cafe-details .fruit-card h3,.cafe-details .visit-banner h2 {color:white;padding:0}
   .cafe-details .fruit-card .fruit-mobile {text-align:center}
-  .cafe-details .visit-banner {gap:12px}
+  .cafe-details .fruit-card .fruit-label,.cafe-details .visit-banner .eyebrow {
+    display:block;color:white;font-size:11px;line-height:1.3;letter-spacing:.18em;margin:0;
+  }
   .cafe-details .fruit-card .visit-link,.cafe-details .visit-banner .visit-link {
     display:block;align-content:center;min-height:56px;margin-top:auto;
   }
@@ -1010,6 +1014,7 @@ Unser Matcha stammt aus der ersten Ernte Japans. Die Teeblätter werden sorgfäl
           </div>
 
           <div class="info-card fruit-card">
+            <span class="eyebrow fruit-label">ZUTATEN</span>
             <div class="info-header">
               <div class="info-icon">🍓</div>
               <h3>Ohne künstliche Farbstoffe</h3>
