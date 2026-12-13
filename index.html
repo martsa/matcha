@@ -1080,6 +1080,54 @@ Unser Matcha stammt aus der ersten Ernte Japans. Die Teeblätter werden sorgfäl
     setInterval(()=>showSlide((index+1)%images.length),10000);
   </script>
 
+  <script>
+  // Match the shop's Christmas effect, replaying on every page load.
+  (() => {
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    if (reduced.matches || !Element.prototype.animate) return;
+
+    const w = innerWidth, h = innerHeight, mobile = w < 600;
+    const layer = document.createElement('div');
+    layer.setAttribute('aria-hidden', 'true');
+    layer.style.cssText = 'position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9999';
+    document.body.append(layer);
+    for (let i = 0; i < (mobile ? 65 : 110); i++) {
+      const flake = document.createElement('span');
+      const depth = Math.random(), size = 2.5 + depth * 7, opacity = .65 + depth * .3;
+      const drift = 20 + Math.random() * 60, duration = 4500 + Math.random() * 5500;
+      flake.style.cssText = `position:absolute;top:-12px;left:${Math.random()*100}%;width:${size}px;height:${size}px;border-radius:50%;background:white;box-shadow:0 0 2px 1px rgba(65,95,80,.36);filter:blur(${depth > .85 ? .65 : 0}px)`;
+      layer.append(flake);
+      flake.animate([
+        { transform:'translate(0,0)', opacity },
+        { transform:`translate(${drift*.45}px,${h*.48}px)`, opacity, offset:.48 },
+        { transform:`translate(${drift}px,${h+24}px)`, opacity }
+      ], { duration, delay:-Math.random()*duration, iterations:Infinity, easing:'linear' });
+    }
+
+    const santa = new Image();
+    santa.alt = '';
+    santa.style.cssText = `position:absolute;left:0;top:0;width:${mobile ? 230 : 380}px;filter:drop-shadow(0 3px 5px rgba(30,61,43,.22))`;
+    santa.src = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MjAgMTQwIj48ZGVmcz48cmFkaWFsR3JhZGllbnQgaWQ9ImZ1ciI+PHN0b3Agc3RvcC1jb2xvcj0iI2NmYTc3YiIvPjxzdG9wIG9mZnNldD0iLjY1IiBzdG9wLWNvbG9yPSIjOWI2OTQ0Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNjA0MDJkIi8+PC9yYWRpYWxHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9InZlbHZldCIgeDI9Ii43IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2UzNmI1NyIvPjxzdG9wIG9mZnNldD0iLjQ1IiBzdG9wLWNvbG9yPSIjYTgyNzMyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNjMxZDI5Ii8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9ImdvbGQiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmZjBiMyIvPjxzdG9wIG9mZnNldD0iLjUiIHN0b3AtY29sb3I9IiNiOThiM2QiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmMmQ1OGIiLz48L2xpbmVhckdyYWRpZW50PjxnIGlkPSJkZWVyIj48cGF0aCBkPSJNMyA0MFE3IDI4IDIxIDMyUTM1IDI5IDQ4IDM2TDQ5IDQ1UTQwIDU3IDI1IDUzUTggNTcgMyA0NloiIGZpbGw9InVybCgjZnVyKSIvPjxwYXRoIGQ9Ik01IDM5US00IDMwIDAgMjhROCAzMCAxMCAzNSIgZmlsbD0iIzc5NTAzOCIvPjxwYXRoIGQ9Ik0xNCA0N1EyNyA1MiAzOCA0NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDZiMThiIiBzdHJva2Utd2lkdGg9IjIiIG9wYWNpdHk9Ii42NSIvPjxwYXRoIGQ9Ik0zOSA0M1E0MyAxOCA1MyAxOEw2MSAyOSA0OCA0OCIgZmlsbD0iI2I5ODY1NSIvPjxwYXRoIGQ9Ik00NyAxOFE1MSAxMiA2MSAxN0w3MiAyM1E3NSAyNyA2OCAzMEw1NiAyN1E0OCAyNyA0NyAxOFoiIGZpbGw9InVybCgjZnVyKSIvPjxwYXRoIGQ9Ik01MCAxOFEzOSA5IDQwIDE3TDQ4IDIzIiBmaWxsPSIjOGQ2MDQyIi8+PHBhdGggZD0iTTYwIDI3TDY5IDI5IiBzdHJva2U9IiNlMGM0YTAiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik01MSAxNkw0NiA0IDM5IDBNNDcgOUw1NiAyTTU4IDE1TDYyIDMgNjkgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjU0NzJlIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xMiA0OFE4IDU3IDAgNjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzkyNjEzZSIgc3Ryb2tlLXdpZHRoPSI0LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PGFuaW1hdGUgYXR0cmlidXRlTmFtZT0iZCIgdmFsdWVzPSJNMTIgNDhROCA1NyAwIDY1O00xMiA0OFEyNSA1NCAxOSA2NTtNMTIgNDhRLTIgNTAgLTEyIDU1O00xMiA0OFE4IDU3IDAgNjUiIGtleVRpbWVzPSIwOzAuMzM7MC42NzsxIiBjYWxjTW9kZT0ic3BsaW5lIiBrZXlTcGxpbmVzPSIuNDIgMCAuNTggMTsuNDIgMCAuNTggMTsuNDIgMCAuNTggMSIgZHVyPSIuNzJzIiBiZWdpbj0iLTBzIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIvPjwvcGF0aD48cGF0aCBkPSJNMTggNDlRMzAgNTYgMzggNjMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzc5NTAzMyIgc3Ryb2tlLXdpZHRoPSI0LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PGFuaW1hdGUgYXR0cmlidXRlTmFtZT0iZCIgdmFsdWVzPSJNMTggNDlRMzAgNTYgMzggNjM7TTE4IDQ5UTUgNTggMCA2ODtNMTggNDlRMzAgNDUgMzkgNDg7TTE4IDQ5UTMwIDU2IDM4IDYzIiBrZXlUaW1lcz0iMDswLjMzOzAuNjc7MSIgY2FsY01vZGU9InNwbGluZSIga2V5U3BsaW5lcz0iLjQyIDAgLjU4IDE7LjQyIDAgLjU4IDE7LjQyIDAgLjU4IDEiIGR1cj0iLjcycyIgYmVnaW49Ii0wLjM1cyIgcmVwZWF0Q291bnQ9ImluZGVmaW5pdGUiLz48L3BhdGg+PHBhdGggZD0iTTM3IDQ4UTQ4IDU1IDYxIDUwIiBmaWxsPSJub25lIiBzdHJva2U9IiM5MjYxM2UiIHN0cm9rZS13aWR0aD0iNC41IiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxhbmltYXRlIGF0dHJpYnV0ZU5hbWU9ImQiIHZhbHVlcz0iTTM3IDQ4UTQ4IDU1IDYxIDUwO00zNyA0OFEzMCA2MCA0MiA2NTtNMzcgNDhRNTEgNDIgNjQgNDU7TTM3IDQ4UTQ4IDU1IDYxIDUwIiBrZXlUaW1lcz0iMDswLjMzOzAuNjc7MSIgY2FsY01vZGU9InNwbGluZSIga2V5U3BsaW5lcz0iLjQyIDAgLjU4IDE7LjQyIDAgLjU4IDE7LjQyIDAgLjU4IDEiIGR1cj0iLjcycyIgYmVnaW49Ii0wLjFzIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIvPjwvcGF0aD48cGF0aCBkPSJNNDMgNDdRMzQgNTYgMjUgNjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzc5NTAzMyIgc3Ryb2tlLXdpZHRoPSI0LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PGFuaW1hdGUgYXR0cmlidXRlTmFtZT0iZCIgdmFsdWVzPSJNNDMgNDdRMzQgNTYgMjUgNjI7TTQzIDQ3UTU1IDUxIDY1IDQ2O000MyA0N1E0MCA2MiA1MiA2NjtNNDMgNDdRMzQgNTYgMjUgNjIiIGtleVRpbWVzPSIwOzAuMzM7MC42NzsxIiBjYWxjTW9kZT0ic3BsaW5lIiBrZXlTcGxpbmVzPSIuNDIgMCAuNTggMTsuNDIgMCAuNTggMTsuNDIgMCAuNTggMSIgZHVyPSIuNzJzIiBiZWdpbj0iLTAuNDVzIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIvPjwvcGF0aD48cGF0aCBkPSJNNDYgMzJMNTIgMzYiIHN0cm9rZT0iI2I4MzIzOSIgc3Ryb2tlLXdpZHRoPSI1Ii8+PGNpcmNsZSBjeD0iNjQiIGN5PSIyMCIgcj0iMiIgZmlsbD0iIzI1MjQxZSIvPjxjaXJjbGUgY3g9IjcyIiBjeT0iMjQiIHI9IjMiIGZpbGw9IiNjOTM0MzgiLz48L2c+PC9kZWZzPjxnIGZpbGw9IiNkOWIzNWMiPjxwYXRoIGQ9Ik04IDg5bDMgNyA3IDMtNyAzLTMgNy0zLTctNy0zIDctM3oiLz48Y2lyY2xlIGN4PSIyNSIgY3k9IjExNyIgcj0iMyIvPjxjaXJjbGUgY3g9IjQiIGN5PSIxMjYiIHI9IjIiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjQgMjUpIj48ZWxsaXBzZSBjeD0iMjQiIGN5PSI1NiIgcng9IjIzIiByeT0iMjciIGZpbGw9IiM5Yjc5NTIiLz48cmVjdCB4PSI3IiB5PSIyOSIgd2lkdGg9IjIzIiBoZWlnaHQ9IjI0IiByeD0iMiIgZmlsbD0iIzY1ODY0YyIvPjxwYXRoIGQ9Ik0xOCAyOXYyNE03IDM5aDIzIiBzdHJva2U9IiNlOGM2NmUiIHN0cm9rZS13aWR0aD0iMyIvPjxlbGxpcHNlIGN4PSI2NiIgY3k9IjQ5IiByeD0iMjMiIHJ5PSIyNiIgZmlsbD0idXJsKCN2ZWx2ZXQpIi8+PGNpcmNsZSBjeD0iNzEiIGN5PSIyMyIgcj0iMTQiIGZpbGw9IiNlZGJkOTYiLz48cGF0aCBkPSJNNTkgMjRRNTggNDkgNzkgNDBROTAgMzMgODQgMjNRNzQgMzUgNTkgMjQiIGZpbGw9IiNmZmY5ZWIiLz48cGF0aCBkPSJNNTUgMTlRNTQgLTQgNzggM0w5MCAxNiA2MSAxNyIgZmlsbD0iI2M3MzYzZSIvPjxwYXRoIGQ9Ik01NSAxOWgyOSIgc3Ryb2tlPSIjZmZmOWViIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjkxIiBjeT0iMTYiIHI9IjUiIGZpbGw9IiNmZmY5ZWIiLz48Y2lyY2xlIGN4PSI3OCIgY3k9IjIyIiByPSIxLjUiIGZpbGw9IiMzMjI3MWYiLz48cGF0aCBkPSJNNjIgMjlRNjkgMzYgNzcgMzFNNjUgMzRRNzAgNDAgNzYgMzUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q5ZDVjOSIgc3Ryb2tlLXdpZHRoPSIxLjEiLz48cGF0aCBkPSJNNDggNDVRNTggNTQgNzkgNTMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2YzZWVlMiIgc3Ryb2tlLXdpZHRoPSI1Ii8+PHBhdGggZD0iTTc4IDQ0TDEwNSA1NCIgc3Ryb2tlPSIjYzczNjNlIiBzdHJva2Utd2lkdGg9IjEzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIxMDgiIGN5PSI1NCIgcj0iNiIgZmlsbD0iI2Y1ZWVlMCIvPjxwYXRoIGQ9Ik0wIDU4UTM1IDc3IDEwMSA2MkwxMjMgNDhRMTM2IDc1IDExMyA5MUgyNFE1IDg3IDAgNThaIiBmaWxsPSJ1cmwoI3ZlbHZldCkiIHN0cm9rZT0idXJsKCNnb2xkKSIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTEzIDY5UTU1IDg2IDEwOCA3MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2dvbGQpIiBzdHJva2Utd2lkdGg9IjEuNSIvPjxwYXRoIGQ9Ik0zMCA4MHE4IC05IDE2IDB0MTYgMHQxNiAwdDE2IDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U1YzE3YSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48cGF0aCBkPSJNMTQgMTAwSDExNVExMzcgMTAwIDEzNyA4N00zMSA5MXY5TTEwMCA5MXY5IiBmaWxsPSJub25lIiBzdHJva2U9IiNjZGE0NGUiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9nPjxwYXRoIGQ9Ik0xMzIgNzlRMTc3IDgwIDIwMyA1N1QyODUgNDNUMzY1IDI4IiBmaWxsPSJub25lIiBzdHJva2U9IiNiNTlhNjIiIHN0cm9rZS13aWR0aD0iMiIvPjx1c2UgaHJlZj0iI2RlZXIiIHg9IjE3MyIgeT0iMzciLz48dXNlIGhyZWY9IiNkZWVyIiB4PSIyNTIiIHk9IjIwIi8+PHVzZSBocmVmPSIjZGVlciIgeD0iMzMxIiB5PSIzIi8+PC9zdmc+Cg==';
+    layer.append(santa);
+    santa.animate([
+      { transform:`translate(-105%,${h*.88}px) rotate(-8deg)`, opacity:0 },
+      { transform:`translate(${-w*.12}px,${h*.76}px) rotate(-8deg)`, opacity:.76, offset:.2 },
+      { transform:`translate(${w*.35}px,${h*.42}px) rotate(-11deg)`, opacity:.74, offset:.55 },
+      { transform:`translate(${w*.82}px,${h*.08}px) rotate(-8deg)`, opacity:.62, offset:.86 },
+      { transform:`translate(${w*1.05}px,${-h*.12}px) rotate(-8deg)`, opacity:0 }
+    ], { duration:4400, delay:300, easing:'linear', fill:'both' });
+
+    function stop() {
+      clearTimeout(timer);
+      layer.remove();
+      reduced.removeEventListener?.('change', stop);
+    }
+    const timer = setTimeout(() => {
+      layer.animate([{opacity:1},{opacity:0}], {duration:900,fill:'forwards'}).onfinish = stop;
+    }, 14000);
+    reduced.addEventListener?.('change', stop);
+  })();
+  </script>
 </body>
 </html>
 
