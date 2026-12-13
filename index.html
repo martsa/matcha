@@ -923,11 +923,19 @@ body { background: #ffffff; }
 }
 </style>
 <style>
-.fruit-card .fruit-mobile {display:none}
+.fruit-card .fruit-mobile,.cafe-details .fruit-card .visit-link {display:none}
 @media (max-width:600px) {
   .cafe-details .info-card.fruit-card {background:var(--matcha-ink);border-color:var(--matcha-ink)}
   .cafe-details .fruit-card h3 {color:white}
-  .fruit-card .info-icon {background:transparent}
+  .fruit-card .info-icon {display:none}
+  .cafe-details .info-card.fruit-card {display:flex;flex-direction:column;justify-content:center;gap:12px;border:0}
+  .cafe-details .fruit-card .info-header {margin:0}
+  .cafe-details .fruit-card h3 {padding:0}
+  .cafe-details .fruit-card .fruit-mobile {text-align:center}
+  .cafe-details .visit-banner {gap:12px}
+  .cafe-details .fruit-card .visit-link,.cafe-details .visit-banner .visit-link {
+    display:block;align-content:center;min-height:56px;margin-top:auto;
+  }
   .fruit-card p:first-of-type {display:none}
   .fruit-card .fruit-mobile {display:block;color:#d8e8d9}
 }
@@ -1009,7 +1017,8 @@ Unser Matcha stammt aus der ersten Ernte Japans. Die Teeblätter werden sorgfäl
             <p>
               Wir verwenden echte Früchte und bereiten unsere Fruchtpürees täglich frisch zu – ohne künstliche Farb- oder Konservierungsstoffe. Alle Getränke werden frisch zubereitet und sind auch mit Barista-Hafermilch als vegane Variante erhältlich.
             </p>
-            <p class="fruit-mobile">Wir pürieren täglich frische Früchte ohne künstliche Farb- oder Konservierungsstoffe. Alle Drinks bereiten wir frisch zu – auch vegan mit Barista-Hafermilch.</p>
+            <p class="fruit-mobile">Täglich frisches Fruchtpüree ohne Konservierungsstoffe. Alle Drinks frisch zubereitet – auch vegan mit Barista-Hafermilch.</p>
+            <a class="visit-link" href="menu.html">Zum Menü <span aria-hidden="true">↗</span></a>
           </div>
 
         </div>
