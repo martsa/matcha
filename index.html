@@ -866,34 +866,32 @@ body { background: #ffffff; }
 }
 </style>
 <style>
-.social-grid {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:16px;
-}
-.social-grid .review-box {
+.community-link {
+  position:relative;
   display:flex;
-  flex-direction:column;
   align-items:center;
-  justify-content:space-between;
-  padding:20px;
-  min-height:0;
-  gap:12px;
+  gap:16px;
+  padding:20px 24px;
+  border:1px solid #dce8db;
+  border-radius:20px;
+  color:#1e3d2b;
+  background:linear-gradient(110deg,#f2f8ee,#fafcf7);
+  text-decoration:none;
+  text-align:left;
+  font:16px/1.3 Inter,sans-serif;
 }
-.social-grid .review-box > * {margin:0;max-width:100%;text-wrap:balance}
-.social-grid .review-box :is(h3,.review-badge) {
-  background:none;
-  box-shadow:none;
-  padding:0;
-  font:700 17px/1.35 Inter,sans-serif;
-  letter-spacing:normal;
-}
-.social-grid .review-btn {padding:12px 18px;min-height:44px}
+.community-link:hover,.community-link:focus-visible {border-color:#61946a;background:#eaf4e6}
+.community-link:focus-visible {outline:2px solid #1e3d2b;outline-offset:2px}
+.community-logo {display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:white;box-shadow:0 2px 8px #16391b0d}
+.community-logo svg {width:56%}
+.community-link strong {font:500 24px/1.15 Georgia,serif;letter-spacing:-.03em}
+.community-link small {display:block;margin-top:4px;font-size:14px;color:#47644f}
+.community-link .outbound {width:20px;margin-left:auto}
 @media (max-width:800px) {
   .cafe-details,.social-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .cafe-details {margin-top:20px}
   .cafe-details :is(.summary,.summary-body,.info-grid) {display:contents}
-  .cafe-details .info-card,.cafe-details .visit-banner,.social-grid .review-box {
+  .cafe-details .info-card,.cafe-details .visit-banner {
     padding:15px 10px;
     margin:0;
     min-width:0;
@@ -911,11 +909,15 @@ body { background: #ffffff; }
   .cafe-details .visit-banner {display:flex;flex-direction:column;justify-content:center;text-align:center;gap:18px}
   .cafe-details .visit-banner h2 {margin:12px 0}
   .cafe-details .visit-banner .eyebrow {font-size:11px}
-  .cafe-details .visit-link,.social-grid .review-btn {
+  .cafe-details .visit-link {
     display:block;width:100%;white-space:normal;font-size:13px;line-height:1.35;
     padding:10px 4px;text-align:center;border-radius:12px;
   }
-  .social-grid .review-box :is(h3,.review-badge) {font-size:15px;white-space:normal}
+  .community-link {flex-direction:column;gap:8px;padding:14px 4px;text-align:center;border-radius:18px}
+  .community-logo {width:40px;height:40px}
+  .community-link strong {font-size:20px}
+  .community-link small {font-size:clamp(11px,3.2vw,14px)}
+  .community-link .outbound {position:absolute;top:13px;right:12px;width:16px}
   .review-section {margin-top:10px}
 }
 </style>
@@ -1007,32 +1009,25 @@ Unser Matcha stammt aus der ersten Ernte Japans. Die Teeblätter werden sorgfäl
 
     <div class="review-section">
       <div class="social-grid">
-        <div class="review-box">
-          <div class="review-badge">Über 250 Google-Bewertungen</div>
-
-          <a
-            class="review-btn"
-            href="https://www.google.com/maps/search/?api=1&query=Rudolfstrasse+8400+Winterthur+Matcha+Energy"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Bewertungen ansehen →
-          </a>
-        </div>
-
-        <div class="review-box instagram-box">
-          <h3>Besuche uns auf Instagram</h3>
-
-          <a
-            class="review-btn instagram-btn"
-            href="https://www.instagram.com/matchaenergy.ch/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Matcha Energy auf Instagram besuchen"
-          >
-            Instagram besuchen →
-          </a>
-        </div>
+        <a class="community-link" href="https://www.google.com/maps/search/?api=1&query=Rudolfstrasse+8400+Winterthur+Matcha+Energy" target="_blank" rel="noopener noreferrer">
+          <span class="community-logo"><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.76h3.57c2.09-1.92 3.27-4.75 3.27-8.09Z"/>
+            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.76c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.15v2.84A11 11 0 0 0 12 23Z"/>
+            <path fill="#FBBC05" d="M5.84 14.11a6.7 6.7 0 0 1 0-4.22V7.05H2.15a11 11 0 0 0 0 9.9Z"/>
+            <path fill="#EA4335" d="M12 5.36c1.62 0 3.06.56 4.2 1.63l3.15-3.15A10.55 10.55 0 0 0 12 1a11 11 0 0 0-9.85 6.05l3.69 2.84C6.71 7.29 9.14 5.36 12 5.36Z"/>
+          </svg></span>
+          <span><strong>Google</strong><small>Über 250 Bewertungen</small></span>
+          <svg class="outbound" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg>
+        </a>
+        <a class="community-link" href="https://www.instagram.com/matchaenergy.ch/" target="_blank" rel="noopener noreferrer">
+          <span class="community-logo"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none">
+            <defs><linearGradient id="ig" x1="0" y1="1" x2=".8" y2="0"><stop stop-color="#ffac36"/><stop offset=".48" stop-color="#e63365"/><stop offset="1" stop-color="#873bd1"/></linearGradient></defs>
+            <g stroke="url(#ig)" stroke-width="2.1"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.7"/></g>
+            <circle cx="18" cy="6" r="1.35" fill="#aa36ac"/>
+          </svg></span>
+          <span><strong>Instagram</strong><small>@matchaenergy.ch</small></span>
+          <svg class="outbound" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg>
+        </a>
       </div>
     </div>
 
