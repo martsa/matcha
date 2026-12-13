@@ -865,6 +865,60 @@ body { background: #ffffff; }
   .feature .intro .quick-links { margin-top:12px; }
 }
 </style>
+<style>
+.social-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+}
+.social-grid .review-box {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:space-between;
+  padding:20px;
+  min-height:0;
+  gap:12px;
+}
+.social-grid .review-box > * {margin:0;max-width:100%;text-wrap:balance}
+.social-grid .review-box :is(h3,.review-badge) {
+  background:none;
+  box-shadow:none;
+  padding:0;
+  font:700 17px/1.35 Inter,sans-serif;
+  letter-spacing:normal;
+}
+.social-grid .review-btn {padding:12px 18px;min-height:44px}
+@media (max-width:800px) {
+  .cafe-details,.social-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .cafe-details {margin-top:20px}
+  .cafe-details :is(.summary,.summary-body,.info-grid) {display:contents}
+  .cafe-details .info-card,.cafe-details .visit-banner,.social-grid .review-box {
+    padding:15px 10px;
+    margin:0;
+    min-width:0;
+    border-radius:18px;
+    overflow-wrap:anywhere;
+    hyphens:auto;
+  }
+  .cafe-details .info-card {background:#f4faf4;border:1px solid #dfe7df}
+  .cafe-details .info-header {flex-direction:column;gap:6px;text-align:center;margin:0 0 10px}
+  .cafe-details .info-icon {width:32px;height:32px;font-size:22px}
+  .cafe-details .info-card h3,.cafe-details .visit-banner h2 {
+    font-size:clamp(17px,4.7vw,22px);line-height:1.15;text-wrap:balance;margin:0;
+  }
+  .cafe-details .info-card p,.cafe-details .visit-banner p {font-size:14px;line-height:1.5;margin:0}
+  .cafe-details .visit-banner {display:flex;flex-direction:column;justify-content:center;text-align:center;gap:18px}
+  .cafe-details .visit-banner h2 {margin:12px 0}
+  .cafe-details .visit-banner .eyebrow {font-size:11px}
+  .cafe-details .visit-link,.social-grid .review-btn {
+    display:block;width:100%;white-space:normal;font-size:13px;line-height:1.35;
+    padding:10px 4px;text-align:center;border-radius:12px;
+  }
+  .social-grid .review-box :is(h3,.review-badge) {font-size:15px;white-space:normal}
+  .review-section {margin-top:10px}
+}
+</style>
 </head>
 <body>
 
@@ -909,6 +963,7 @@ body { background: #ffffff; }
       <span>Aus Japan sorgfältig ausgewählt</span><span class="signature-separator">✳</span><span>Frisch zubereitet</span><span class="signature-separator">✳</span><span>Reiner Matcha</span><span class="signature-separator">✳</span><span>Echte Zutaten</span><span class="signature-separator">✳</span><span>Zum Mitnehmen &amp; Geniessen</span>
     </div>
 
+    <div class="cafe-details">
     <div class="summary">
       <div class="summary-body">
         <div class="info-grid">
@@ -948,14 +1003,12 @@ Unser Matcha stammt aus der ersten Ernte Japans. Die Teeblätter werden sorgfäl
     </div>
 
     <section class="visit-banner"><div><span class="eyebrow">BESUCH UNS</span><h2>Dein nächster Matcha wartet.</h2><p>Direkt beim Bahnhof Winterthur · Rudolfstrasse 19</p></div><a href="ingredients.html" class="visit-link">Standort &amp; Öffnungszeiten <span aria-hidden="true">↗</span></a></section>
+    </div>
 
     <div class="review-section">
       <div class="social-grid">
         <div class="review-box">
-          <div class="review-badge">Über 250 Google Bewertungen- Alle 5-Sternen</div>
-          <div class="review-stars">★★★★★</div>
-
-          <p class="review-highlight brand-slogan">Dein Matcha. <span>Dein Moment</span></p>
+          <div class="review-badge">Über 250 Google-Bewertungen</div>
 
           <a
             class="review-btn"
@@ -963,16 +1016,12 @@ Unser Matcha stammt aus der ersten Ernte Japans. Die Teeblätter werden sorgfäl
             target="_blank"
             rel="noopener noreferrer"
           >
-            Google-Bewertungen ansehen →
+            Bewertungen ansehen →
           </a>
         </div>
 
         <div class="review-box instagram-box">
-          <div class="review-badge">Neuigkeiten auf Instagram</div>
-          <div class="instagram-icon" aria-hidden="true">◎</div>
           <h3>Besuche uns auf Instagram</h3>
-
-          <p class="review-highlight">Frisch. Kreativ. Immer aktuell.</p>
 
           <a
             class="review-btn instagram-btn"
