@@ -1081,8 +1081,19 @@ Unser Matcha stammt aus der ersten Ernte Japans. Die Teeblätter werden sorgfäl
   </script>
 
   <script>
-  // Match the shop's Christmas effect, replaying on every page load.
+  // Christmas animation: December 1–25 inclusive, Swiss local time, every year.
   (() => {
+    const now = new Date();
+    const swiss = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Europe/Zurich', month: 'numeric', day: 'numeric',
+      hour: 'numeric', minute: 'numeric', second: 'numeric', hourCycle: 'h23'
+    }).formatToParts(now).map(({ type, value }) => [type, Number(value)]));
+    if (swiss.month !== 12 || swiss.day < 1 || swiss.day > 25) return;
+
+    // If loaded just before midnight on Christmas Day, stop at December 26.
+    const untilSeasonEnd = swiss.day === 25
+      ? ((24 - swiss.hour) * 3600 - swiss.minute * 60 - swiss.second) * 1000 - now.getMilliseconds()
+      : Infinity;
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     if (reduced.matches || !Element.prototype.animate) return;
 
@@ -1119,12 +1130,15 @@ Unser Matcha stammt aus der ersten Ernte Japans. Die Teeblätter werden sorgfäl
 
     function stop() {
       clearTimeout(timer);
+      clearTimeout(seasonTimer);
+      layer.getAnimations?.({ subtree: true }).forEach(animation => animation.cancel());
       layer.remove();
       reduced.removeEventListener?.('change', stop);
     }
     const timer = setTimeout(() => {
       layer.animate([{opacity:1},{opacity:0}], {duration:900,fill:'forwards'}).onfinish = stop;
     }, 14000);
+    const seasonTimer = untilSeasonEnd <= 14900 ? setTimeout(stop, untilSeasonEnd) : null;
     reduced.addEventListener?.('change', stop);
   })();
   </script>
