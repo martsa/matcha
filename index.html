@@ -944,6 +944,29 @@ body { background: #ffffff; }
   .fruit-card .fruit-mobile {display:block;color:#d8e8d9}
 }
 </style>
+
+<style>
+/* One-time January 2027 notice, matching the existing Matcha Energy palette. */
+.feature .holiday-slide {
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:10px; padding:24px 22px 52px; text-align:center; z-index:1;
+  background:linear-gradient(145deg,#f5f9ec 0%,#e4efcf 55%,#cce3ad 100%);
+  color:#1e3d2b; box-sizing:border-box; pointer-events:none;
+}
+.feature .holiday-slide.active {pointer-events:auto;}
+.holiday-slide h2 {margin:0; font:800 clamp(25px,3.3vw,44px)/1.09 Poppins,sans-serif; letter-spacing:-.045em;}
+.holiday-slide .holiday-dates {margin:0;font-size:clamp(15px,2vw,21px);font-weight:750;color:#315b31;}
+.holiday-slide .holiday-reason,.holiday-slide .holiday-reopening {margin:0;font-size:clamp(13px,1.5vw,16px);line-height:1.45;max-width:35ch;}
+.holiday-slide .holiday-shop {display:inline-block;background:#284a32;color:white;font-weight:700;padding:10px 20px;border-radius:10px;text-decoration:none;font-size:14px;}
+.holiday-slide .holiday-shop:hover {background:#193720;}
+.holiday-slide .holiday-shop:focus-visible {outline:3px solid #54892c;outline-offset:3px;}
+.feature .hero-img:has(.holiday-slide.active) .hero-bottom-logo {display:none;}
+@media(max-width:760px){
+  .feature .hero-img:has(.holiday-slide) {height:clamp(284px,65vw,380px);}
+  .feature .holiday-slide {gap:7px;padding:16px 13px 43px;}
+  .holiday-slide h2 {font-size:clamp(24px,6.2vw,35px);}
+}
+</style>
 </head>
 <body>
 
@@ -955,7 +978,14 @@ body { background: #ffffff; }
 
     <div class="feature">
     <div class="hero-img" aria-label="Matcha Energy Impressionen">
-      <img src="brush.png" class="hero-slide active" alt="Pure matcha" />
+      <div class="hero-slide holiday-slide active" data-january-notice aria-label="Vorübergehende Schliessung im Januar 2027">
+        <p class="holiday-dates">1.–31. Januar 2027</p>
+        <h2>Take-away geschlossen</h2>
+        <p class="holiday-reason">Wegen Inventur und Vorbereitungen.</p>
+        <p class="holiday-reopening"><strong>Ab Februar wieder für euch da!</strong><br>Steinberggasse, vor Nr. 45, Winterthur</p>
+        <a class="holiday-shop" href="https://shop.matchaenergy.ch/">Online-Shop bleibt geöffnet ↗</a>
+      </div>
+      <img src="brush.png" class="hero-slide" alt="Pure matcha" />
       <img src="vegan.png" class="hero-slide" alt="Matcha poster" />
       <img src="brightcolor.png" class="hero-slide" alt="Pure natural ingredients" />
       <img src="colorsplasher.png" class="hero-slide" alt="Matcha poster" />
@@ -969,7 +999,8 @@ body { background: #ffffff; }
         </div>
       </div>
       <div class="hero-dots" aria-label="Slideshow auswählen">
-        <button class="hero-dot active" type="button" aria-label="Bild 1"></button>
+        <button class="hero-dot active" type="button" data-january-notice aria-label="Januar 2027: Öffnungszeiten"></button>
+        <button class="hero-dot" type="button" aria-label="Bild 1"></button>
         <button class="hero-dot" type="button" aria-label="Bild 2"></button>
         <button class="hero-dot" type="button" aria-label="Bild 3"></button>
         <button class="hero-dot" type="button" aria-label="Bild 4"></button>
@@ -1030,7 +1061,7 @@ Unser Matcha stammt aus der ersten Ernte Japans. Die Teeblätter werden sorgfäl
       </div>
     </div>
 
-    <section class="visit-banner"><div><span class="eyebrow">BESUCH UNS</span><h2>Dein nächster Matcha wartet.</h2><p>Ab Februar 2027 · Steinberggasse, vor Nr. 45, 8400 Winterthur<br>Im Januar geschlossen · Online-Shop geöffnet</p></div><a href="ingredients.html" class="visit-link">Standort &amp; Öffnungszeiten <span aria-hidden="true">↗</span></a></section>
+    <section class="visit-banner"><div><span class="eyebrow">BESUCH UNS</span><h2>Dein nächster Matcha wartet.</h2><p>Ab Februar 2027 · Steinberggasse, vor Nr. 45, 8400 Winterthur<br><span data-january-notice>1.–31. Januar 2027 geschlossen wegen Inventur und Vorbereitungen · Online-Shop geöffnet</span></p></div><a href="ingredients.html" class="visit-link">Standort &amp; Öffnungszeiten <span aria-hidden="true">↗</span></a></section>
     </div>
 
     <div class="review-section">
@@ -1063,21 +1094,36 @@ Unser Matcha stammt aus der ersten Ernte Japans. Die Teeblätter werden sorgfäl
   </footer>
 
   <script>
-    const images = document.querySelectorAll('.hero-slide');
-
-    let index = 0;
-    const dots = document.querySelectorAll('.hero-dot');
-    function showSlide(next){
-      images[index].classList.remove('active');
-      dots[index].classList.remove('active');
-      index = next;
-      images[index].classList.add('active');
-      dots[index].classList.add('active');
-
-
+    // The one-time reopening announcement expires on 1 February 2027, Swiss time.
+    const swissDate = new Intl.DateTimeFormat('sv-SE', {
+      timeZone: 'Europe/Zurich', year:'numeric', month:'2-digit', day:'2-digit'
+    }).format(new Date());
+    if (swissDate >= '2027-02-01') {
+      document.querySelectorAll('[data-january-notice]').forEach(el=>el.remove());
     }
+    const hero = document.querySelector('.feature .hero-img');
+    const images = [...hero.querySelectorAll('.hero-slide')];
+    const dots = [...hero.querySelectorAll('.hero-dot')];
+    let index = 0;
+    function showSlide(next){
+      index = next;
+      images.forEach((slide,i)=>{
+        slide.classList.toggle('active',i===index);
+        slide.setAttribute('aria-hidden',String(i!==index));
+        slide.inert=i!==index;
+      });
+      dots.forEach((dot,i)=>{
+        dot.classList.toggle('active',i===index);
+        dot.setAttribute('aria-pressed',String(i===index));
+      });
+    }
+    showSlide(0);
     dots.forEach((dot,i)=>dot.addEventListener('click',()=>showSlide(i)));
-    setInterval(()=>showSlide((index+1)%images.length),10000);
+    setInterval(()=>{
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches &&
+          !hero.matches(':hover') && !hero.contains(document.activeElement))
+        showSlide((index+1)%images.length);
+    },10000);
   </script>
 
   <script>
